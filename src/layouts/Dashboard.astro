@@ -135,35 +135,28 @@ const {
         box-shadow: var(--shadow-panel);
         padding: 12px;
       }
-      /* 组内横向网格，和旧版一样一行放多个 */
-      .items {
-        display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-        gap: 2px;
-      }
       .group-title {
         font-size: 14px; line-height: 20px; font-weight: 500;
         color: var(--ink-secondary);
         margin: 0; padding: 6px 12px 6px;
       }
 
-      /* 行：只有标题 + 说明，悬停整行出圆角灰底 */
+      /* 条目：和 Links / Mine 一样的胶囊，平时无底无边框，悬停才显灰底 */
       .card {
-        display: flex; flex-direction: column; justify-content: center;
-        min-width: 0;
-        min-height: 44px;
-        padding: 9px 12px;
-        border-radius: var(--radius-row);
+        display: inline-flex; align-items: center;
+        height: 36px; padding: 0 14px;
+        border-radius: 999px;
+        background: transparent; border: 1px solid transparent;
         color: var(--ink);
         cursor: pointer; -webkit-user-select: none; user-select: none;
-        transition: background-color 160ms ease;
+        transition: background-color 160ms ease, border-color 160ms ease;
       }
-      .card:hover { background: var(--row-hover); }
-      .card:active { background: var(--row-pressed); transition: background-color 50ms linear; }
+      .card:hover { background: var(--btn-hover); border-color: var(--btn-border); }
+      .card:active { background: var(--btn-pressed); border-color: var(--btn-border); transition: background-color 50ms linear; }
       .card:focus-visible { outline: 2px solid var(--ink-secondary); outline-offset: -2px; }
-      .txt { min-width: 0; display: flex; flex-direction: column; }
-      .name { font-size: 16px; line-height: 22px; font-weight: 400; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-      .desc { font-size: 13px; line-height: 18px; color: var(--ink-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .txt { display: inline-flex; align-items: baseline; gap: 8px; }
+      .name { font-size: 14px; line-height: 20px; white-space: nowrap; }
+      .desc { font-size: 13px; line-height: 18px; color: var(--ink-secondary); white-space: nowrap; }
       .desc:empty { display: none; }
       .copy-card.copied .desc { color: var(--ink); }
 
@@ -203,7 +196,6 @@ const {
       #user-mgmt-row .sep { display: none; }
 
       @media (max-width: 720px) {
-        .items { grid-template-columns: 1fr 1fr; }
         .shell { padding: calc(20px + env(safe-area-inset-top)) 16px calc(20px + env(safe-area-inset-bottom)); }
       }
     </style>
@@ -228,7 +220,7 @@ const {
                 ))}
               </div>
             ) : (
-              <div class="items">{s.items.map((app) => (
+              <div class="pills">{s.items.map((app) => (
                 app.copy ? (
                   <div class="card copy-card" tabindex="0" role="button" data-copy={app.copy} title={app.copy}>
                     <span class="txt">
