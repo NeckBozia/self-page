@@ -53,8 +53,8 @@ const {
          行悬停出圆角灰底、次要按钮平时无底无边框、悬停才显灰底 */
       :root {
         --page: #F1F2F4;
-        --dot: #D5D7DB;
-        --dot-hot: #3C4043;
+        --dot: #CCCCCC;
+        --dot-hot: #000000;
         --panel: #E8E9EC;
         --panel-border: #C9CBCF;
         --row-hover: #D9DBDF;
@@ -73,8 +73,8 @@ const {
       @media (prefers-color-scheme: dark) {
         :root {
           --page: #131314;
-          --dot: #2A2B2E;
-          --dot-hot: #9AA0A6;
+          --dot: #3A3B3E;
+          --dot-hot: #FFFFFF;
           --panel: #1E1F21;
           --panel-border: #33363A;
           --row-hover: #2B2D30;
@@ -93,8 +93,8 @@ const {
       html, body { margin: 0; overscroll-behavior: none; }
       body {
         background-color: var(--page);
-        background-image: radial-gradient(var(--dot) 1px, transparent 1px);
-        background-size: 20px 20px;
+        background-image: radial-gradient(circle, var(--dot) 0.5px, transparent 0.5px);
+        background-size: 10px 10px;
         color: var(--ink);
         font-family: "Google Sans", -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Segoe UI", Roboto, sans-serif;
         font-size: 15px;
@@ -103,11 +103,11 @@ const {
         min-height: 100vh;
       }
       a, a:hover { text-decoration: none; }
-      /* 鼠标附近的点阵变深：同尺寸深色点阵，用以鼠标为圆心的径向遮罩只露出一圈 */
+      /* 点阵参数取自 Stitch：10px 间距、0.5px 点，底层 #CCC，鼠标附近露出黑点层。鼠标附近的点阵变深：同尺寸深色点阵，用以鼠标为圆心的径向遮罩只露出一圈 */
       body::before {
         content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0;
-        background-image: radial-gradient(var(--dot-hot) 1px, transparent 1px);
-        background-size: 20px 20px;
+        background-image: radial-gradient(circle, var(--dot-hot) 0.5px, transparent 0.5px);
+        background-size: 10px 10px;
         -webkit-mask-image: radial-gradient(180px circle at var(--mx, -999px) var(--my, -999px), #000 0%, rgba(0,0,0,0.5) 45%, transparent 100%);
         mask-image: radial-gradient(180px circle at var(--mx, -999px) var(--my, -999px), #000 0%, rgba(0,0,0,0.5) 45%, transparent 100%);
         opacity: 0; transition: opacity 300ms ease;
