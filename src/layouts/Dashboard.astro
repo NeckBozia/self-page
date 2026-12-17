@@ -113,18 +113,19 @@ const {
       .sub { margin-top: 2px; font-size: 14px; line-height: 20px; color: var(--ink-secondary); font-variant-numeric: tabular-nums; }
 
       /* 分组面板 */
-      .groups {
-        display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-        gap: 16px;
-        align-items: start;
-      }
+      .groups { display: flex; flex-direction: column; gap: 16px; }
       .group {
         background: var(--panel);
         border: 1px solid var(--panel-border);
         border-radius: var(--radius-panel);
         box-shadow: var(--shadow-panel);
         padding: 12px;
+      }
+      /* 组内横向网格，和旧版一样一行放多个 */
+      .items {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 2px;
       }
       .group-title {
         font-size: 14px; line-height: 20px; font-weight: 500;
@@ -135,6 +136,7 @@ const {
       /* 行：只有标题 + 说明，悬停整行出圆角灰底 */
       .card {
         display: flex; flex-direction: column; justify-content: center;
+        min-width: 0;
         min-height: 44px;
         padding: 9px 12px;
         border-radius: var(--radius-row);
@@ -187,7 +189,7 @@ const {
       #user-mgmt-row .sep { display: none; }
 
       @media (max-width: 720px) {
-        .groups { grid-template-columns: 1fr; }
+        .items { grid-template-columns: 1fr 1fr; }
         .shell { padding: calc(20px + env(safe-area-inset-top)) 16px calc(20px + env(safe-area-inset-bottom)); }
       }
     </style>
@@ -212,7 +214,7 @@ const {
                 ))}
               </div>
             ) : (
-              s.items.map((app) => (
+              <div class="items">{s.items.map((app) => (
                 app.copy ? (
                   <div class="card copy-card" tabindex="0" role="button" data-copy={app.copy} title={app.copy}>
                     <span class="txt">
@@ -228,7 +230,7 @@ const {
                     </span>
                   </a>
                 )
-              ))
+              ))}</div>
             )}
           </section>
         ))}
