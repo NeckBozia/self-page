@@ -101,6 +101,7 @@ const sections = [
   headerLabel="NeckBozia"
   brandMixed={true}
   sections={sections}
+  oldHref="/old/"
   navLink={{ href: "/guest/", label: "guest" }}
 
 >
@@ -128,23 +129,4 @@ const sections = [
     <span class="sep">·</span>
     <a href="/authelia/" target="_blank" rel="noopener">Authelia</a>
   </div>
-  <style slot="footer-extra" is:global>
-    #user-mgmt-row {
-      text-align: center;
-      padding: 0 0 8px;
-      font-size: 13px;
-      color: #888;
-    }
-    #user-mgmt-row .lbl { color: #888; margin-right: 8px; }
-    #user-mgmt-row .sep { margin: 0 4px; color: #bbb; }
-    #user-mgmt-row a {
-      color: #888;
-      text-decoration: none;
-      border-bottom: 1px dotted #bbb;
-    }
-    #user-mgmt-row a:hover {
-      color: var(--accent);
-      border-bottom-color: var(--accent);
-    }
-  </style>
 </Dashboard>

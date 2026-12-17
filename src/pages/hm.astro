@@ -89,6 +89,7 @@ const sections = [
   headerLabel="NeckBozia"
   brandMixed={true}
   sections={sections}
+  oldHref="/old/"
   footerLinks={[
     { href: "https://auth.neckbozia.com:66", label: "Authelia Portal" },
     { href: "https://auth.neckbozia.com:66/logout", label: "logout" },
@@ -116,22 +117,4 @@ const sections = [
     <span class="lbl">User Management</span>
     <a href="https://users.neckbozia.com:66/" target="_blank" rel="noopener">Authelia</a>
   </div>
-  <style slot="footer-extra" is:global>
-    #user-mgmt-row {
-      text-align: center;
-      padding: 0 0 8px;
-      font-size: 13px;
-      color: #888;
-    }
-    #user-mgmt-row .lbl { color: #888; margin-right: 8px; }
-    #user-mgmt-row a {
-      color: #888;
-      text-decoration: none;
-      border-bottom: 1px dotted #bbb;
-    }
-    #user-mgmt-row a:hover {
-      color: var(--accent);
-      border-bottom-color: var(--accent);
-    }
-  </style>
 </Dashboard>

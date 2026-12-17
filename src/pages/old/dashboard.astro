@@ -1,0 +1,45 @@
+---
+import Dashboard from "../../layouts/DashboardOld.astro";
+
+// guest 页只走 CF Access 链路（:66 Authelia 直连是 owner 专用，在 hm.astro）
+const sections = [
+  {
+    title: "Ruoyi OA",
+    items: [
+      {
+        name: "Ruoyi OA",
+        desc: "OA 后台 — admin SPA",
+        href: "https://ruoyi.neckbozia.com",
+      },
+      {
+        name: "Spring Boot Admin",
+        desc: "ruoyi-server 实时监控",
+        href: "https://ruoyilog.neckbozia.com/admin/applications",
+      },
+      {
+        name: "Grafana",
+        desc: "性能监控 / PVE + 容器指标",
+        href: "https://grafana.neckbozia.com",
+      },
+    ],
+  },
+  {
+    title: "Tools",
+    items: [
+      {
+        name: "客户端下载",
+        desc: "Clash 客户端 · mac/win/安卓/iOS",
+        icon: "↓",
+        href: "https://dl.neckbozia.com",
+      },
+    ],
+  },
+];
+---
+
+<Dashboard
+  pageTitle="Dashboard"
+  headerLabel="Dashboard / Astro"
+  sections={sections}
+  navLink={{ href: "/old/", label: "admin" }}
+/>
