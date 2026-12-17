@@ -54,6 +54,7 @@ const {
       :root {
         --page: #F1F2F4;
         --dot: #D5D7DB;
+        --dot-hot: #3C4043;
         --panel: #E8E9EC;
         --panel-border: #C9CBCF;
         --row-hover: #D9DBDF;
@@ -73,6 +74,7 @@ const {
         :root {
           --page: #131314;
           --dot: #2A2B2E;
+          --dot-hot: #9AA0A6;
           --panel: #1E1F21;
           --panel-border: #33363A;
           --row-hover: #2B2D30;
@@ -101,6 +103,18 @@ const {
         min-height: 100vh;
       }
       a, a:hover { text-decoration: none; }
+      /* 鼠标附近的点阵变深：同尺寸深色点阵，用以鼠标为圆心的径向遮罩只露出一圈 */
+      body::before {
+        content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0;
+        background-image: radial-gradient(var(--dot-hot) 1px, transparent 1px);
+        background-size: 20px 20px;
+        -webkit-mask-image: radial-gradient(180px circle at var(--mx, -999px) var(--my, -999px), #000 0%, rgba(0,0,0,0.5) 45%, transparent 100%);
+        mask-image: radial-gradient(180px circle at var(--mx, -999px) var(--my, -999px), #000 0%, rgba(0,0,0,0.5) 45%, transparent 100%);
+        opacity: 0; transition: opacity 300ms ease;
+      }
+      body.dots-on::before { opacity: 1; }
+      .shell { position: relative; z-index: 1; }
+      @media (hover: none) { body::before { display: none; } }
       .shell {
         max-width: 1120px;
         margin: 0 auto;
@@ -296,6 +310,24 @@ const {
             if (e.key === "Enter" || e.key === " ") { e.preventDefault(); copy(c); }
           });
         });
+      })();
+    </script>
+
+    <script is:inline>
+      /* 点阵跟随鼠标：只更新两个 CSS 变量，requestAnimationFrame 合并 */
+      (function () {
+        var b = document.body, x = 0, y = 0, raf = 0;
+        document.addEventListener("pointermove", function (e) {
+          x = e.clientX; y = e.clientY;
+          if (!raf) raf = requestAnimationFrame(function () {
+            raf = 0;
+            b.style.setProperty("--mx", x + "px");
+            b.style.setProperty("--my", y + "px");
+            b.classList.add("dots-on");
+          });
+        }, { passive: true });
+        document.addEventListener("pointerleave", function () { b.classList.remove("dots-on"); });
+        document.documentElement.addEventListener("mouseleave", function () { b.classList.remove("dots-on"); });
       })();
     </script>
 
